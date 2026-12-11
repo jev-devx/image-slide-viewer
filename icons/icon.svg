@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Yellow rounded background -->
+  <rect width="128" height="128" rx="22" fill="#F5C518"/>
+
+  <!-- Image frame (dark rounded rect) -->
+  <rect x="18" y="16" width="92" height="74" rx="9" fill="#1C1C1C"/>
+
+  <!-- Image content clipped to frame -->
+  <clipPath id="c">
+    <rect x="18" y="16" width="92" height="74" rx="9"/>
+  </clipPath>
+  <g clip-path="url(#c)">
+    <!-- Sun -->
+    <circle cx="42" cy="36" r="10" fill="#F5C518"/>
+    <!-- Back mountain (dimmer) -->
+    <polygon points="18,90 52,50 80,90" fill="#F5C518" opacity="0.45"/>
+    <!-- Front mountain (solid) -->
+    <polygon points="48,90 80,52 110,90" fill="#F5C518"/>
+  </g>
+
+  <!-- Left chevron < -->
+  <path d="M11 47 L5 53 L11 59" stroke="#1C1C1C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right chevron > -->
+  <path d="M117 47 L123 53 L117 59" stroke="#1C1C1C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Slider pagination dots -->
+  <circle cx="48" cy="112" r="4"   fill="#1C1C1C" opacity="0.35"/>
+  <circle cx="64" cy="112" r="5.5" fill="#1C1C1C"/>
+  <circle cx="80" cy="112" r="4"   fill="#1C1C1C" opacity="0.35"/>
+</svg>
