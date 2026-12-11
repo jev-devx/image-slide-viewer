@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="title">ISV</div>
+        <div class="subtitle">Image Slide Viewer</div>
+      </header>
+
+      <!-- Main -->
+      <main class="main">
+        <section class="card">
+          <button id="openViewer" class="btn btn--primary" type="button">
+            ビューアを開く
+          </button>
+
+          <div class="hint">
+            ※ 現在のページの画像をスライドビューで表示します
+          </div>
+          <div id="viewer-status" class="hint viewer-status" role="status"></div>
+        </section>
+
+        <section class="card">
+          <label class="row toggle-row">
+            <div class="row-text">
+              <div class="row-title">進行方向を反転</div>
+              <div id="dir-desc" class="row-desc">← / Space で次へ</div>
+            </div>
+            <span class="toggle">
+              <input id="reverseDir" type="checkbox" />
+              <span class="track" aria-hidden="true"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="card">
+          <label class="row toggle-row">
+            <div class="row-text">
+              <div class="row-title">ALT テキストを表示</div>
+              <div class="row-desc">
+                画像の alt 属性をビューア左上に表示します
+              </div>
+            </div>
+            <span class="toggle">
+              <input id="showAlt" type="checkbox" />
+              <span class="track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label class="row toggle-row">
+            <div class="row-text">
+              <div class="row-title">ファイル名を表示</div>
+              <div class="row-desc">
+                画像のファイル名をビューア左上に表示します
+              </div>
+            </div>
+            <span class="toggle">
+              <input id="showFilename" type="checkbox" />
+              <span class="track" aria-hidden="true"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="row slider-row">
+            <div class="row-text">
+              <div class="row-title">最小画像サイズ</div>
+              <div class="row-desc">この値以上の画像を取得対象にします</div>
+            </div>
+            <span id="minSize-value" class="slider-badge">300px</span>
+          </div>
+          <div class="slider-wrap">
+            <input
+              id="minSize"
+              type="range"
+              aria-label="最小画像サイズ"
+              min="50"
+              max="800"
+              step="10"
+              value="300"
+            />
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <div class="row-text">
+              <div class="row-title">キーボード操作</div>
+              <div class="row-desc">ビューア起動中に使用できます</div>
+            </div>
+          </div>
+          <div class="keys">
+            <div class="key-row">
+              <div class="key-badges">
+                <span id="key-next-primary" class="key-badge">←</span>
+                <span class="key-badge">Space</span>
+              </div>
+              <span class="key-label">次の画像</span>
+            </div>
+            <div class="key-row">
+              <div class="key-badges">
+                <span id="key-prev-primary" class="key-badge">→</span>
+              </div>
+              <span class="key-label">前の画像</span>
+            </div>
+            <div class="key-row">
+              <div class="key-badges">
+                <span class="key-badge">Home</span>
+                <span class="key-badge">End</span>
+              </div>
+              <span class="key-label">最初 / 最後の画像</span>
+            </div>
+            <div class="key-row">
+              <div class="key-badges">
+                <span class="key-badge">Esc</span>
+              </div>
+              <span class="key-label">ビューアを閉じる</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-card">
+          <button id="reset" class="btn btn--ghost" type="button">
+            <span>設定をリセット</span>
+            <div class="footer-desc">ISVの設定をすべて初期状態に戻します</div>
+          </button>
+          <div class="support">
+            <div class="support-head">
+              <div class="support-title">コーヒーをおごる</div>
+              <div class="support-desc">開発の励みになります</div>
+            </div>
+
+            <div class="support-actions">
+              <a
+                class="chip chip--accent"
+                href="https://buymeacoffee.com/jev.devx"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buy Me a Coffee
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="../dist/popup.js"></script>
+  </body>
+</html>

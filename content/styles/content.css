@@ -1,0 +1,220 @@
+/* =========================================================
+   Image Slide Viewer Overlay
+   ページへの影響を最小化するため、すべてのプロパティを
+   !important で上書きし、クラス名は isv- プレフィックスで統一。
+========================================================= */
+
+#isv-root {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  overflow: hidden !important;
+  background: rgba(0, 0, 0, 0.93) !important;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans JP",
+    "Hiragino Sans",
+    sans-serif !important;
+  color: #fff !important;
+  cursor: default !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 200ms ease !important;
+}
+
+#isv-root.isv-active {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* =========================================================
+   スライドストリップ
+========================================================= */
+
+.isv-strip {
+  display: flex !important;
+  direction: ltr !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  will-change: transform !important;
+}
+
+.isv-slide {
+  flex: 0 0 100vw !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 56px 72px !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+
+.isv-img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  border-radius: 4px !important;
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.6) !important;
+  cursor: default !important;
+}
+
+.isv-img--link {
+  cursor: pointer !important;
+}
+
+/* =========================================================
+   メタ情報（ALT / ファイル名）左上
+========================================================= */
+
+.isv-meta {
+  position: fixed !important;
+  top: 16px !important;
+  left: 16px !important;
+  max-width: calc(50vw - 80px) !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.4 !important;
+  z-index: 1 !important;
+}
+
+/* =========================================================
+   インジケータ（n / total）
+========================================================= */
+
+.isv-indicator {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 5px 16px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  white-space: nowrap !important;
+  line-height: 1.4 !important;
+}
+
+/* =========================================================
+   閉じるボタン
+========================================================= */
+
+.isv-btn-close {
+  all: initial !important;
+  position: fixed !important;
+  top: 12px !important;
+  right: 16px !important;
+  width: 38px !important;
+  height: 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 50% !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  transition:
+    background 140ms ease,
+    color 140ms ease !important;
+  z-index: 1 !important;
+  line-height: 1 !important;
+}
+
+.isv-btn-close:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   ナビゲーションボタン（前へ / 次へ）
+========================================================= */
+
+.isv-btn-nav {
+  all: initial !important;
+  position: fixed !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 48px !important;
+  height: 88px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 30px !important;
+  cursor: pointer !important;
+  transition:
+    background 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease !important;
+  z-index: 1 !important;
+  line-height: 1 !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+.isv-btn-nav:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
+}
+
+.isv-btn-nav:disabled {
+  opacity: 0.2 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+.isv-btn-prev {
+  left: 12px !important;
+}
+
+.isv-btn-next {
+  right: 12px !important;
+}
+
+#isv-root button:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 3px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #isv-root,
+  #isv-root .isv-strip,
+  #isv-root button {
+    transition: none !important;
+  }
+}

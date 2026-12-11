@@ -1,0 +1,17 @@
+{
+  "name": "image-slide-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:content": "vite build --mode content",
+    "build:popup": "vite build --mode popup",
+    "build": "npm run build:content && npm run build:popup",
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "vite": "^7.3.1"
+  }
+}
