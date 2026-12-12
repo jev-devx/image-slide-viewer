@@ -25,8 +25,7 @@ ISV does not upload images or page data to the developer, use analytics or adver
 | Permission | Purpose |
 | --- | --- |
 | `storage` | Store the user's viewer preferences. |
-| `tabs` | Find the active tab and send it the user's request to open the viewer. |
-| Access to `<all_urls>` | Make the viewer available on supported pages and inspect image elements there when the user opens it. |
+| Content script matches `<all_urls>` | Make the viewer available on supported pages and inspect image elements there when the user opens it. |
 
 ISV's use of data complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use), including its Limited Use requirements.
 
